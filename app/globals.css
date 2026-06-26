@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design token foundation — must load before any chrome CSS */
+@import '../styles/design-tokens.css';
+
+/* shadcn/ui CSS variables (neutral palette) */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted-ui: 240 4.8% 95.9%;
+    --muted-ui-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border-ui: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+}
+
+/* Simulator root — must be a constrained flex column so chrome children
+   that use flex:1 (e.g. .workbook-container) get a real height to fill. */
+.r100-sim-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Chrome stylesheets — each scoped to their own selectors */
+@import '../styles/chatgpt.css';
+@import '../styles/slides.css';
+@import '../styles/google-docs.css';
