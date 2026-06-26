@@ -6,12 +6,14 @@ const icons = {
   more:    [{ tag: 'circle', props: { cx:12, cy:12, r:1 } }, { tag: 'circle', props: { cx:19, cy:12, r:1 } }, { tag: 'circle', props: { cx:5, cy:12, r:1 } }],
 };
 
-function Icon({ paths }: { paths: typeof icons.copy }) {
+type IconPath = { tag: string; props: Record<string, unknown> };
+
+function Icon({ paths }: { paths: IconPath[] }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
       {paths.map((p, i) => {
         const Tag = p.tag as 'path' | 'rect' | 'circle';
-        return <Tag key={i} {...(p.props as Record<string, unknown>)} />;
+        return <Tag key={i} {...p.props} />;
       })}
     </svg>
   );
