@@ -116,15 +116,15 @@ export interface WorkbookBlock {
   type: string;
   heading?: string;
   headingLevel?: number;
-  text?: unknown;         // string in most block types
+  text?: string;
   title?: string;
-  body?: unknown;
+  body?: string;
   variant?: string;
   label?: string;
-  emoji?: unknown;
+  emoji?: string;
   kind?: string;          // marker blocks
-  info?: unknown;         // prompt-box blocks
-  content?: unknown;      // next blocks
+  info?: string;          // prompt-box blocks
+  content?: string;       // next blocks
   documents?: unknown;    // deliverables blocks
   cards?: unknown;        // card-grid blocks
   columns?: unknown;      // card-grid column count

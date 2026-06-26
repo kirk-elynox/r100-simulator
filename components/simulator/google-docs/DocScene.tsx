@@ -43,13 +43,13 @@ function CalloutBlock({ block }: { block: WorkbookBlock }) {
   return (
     <div className={`callout-box ${block.variant ?? ''}`}>
       {block.title && <strong>{block.title} </strong>}
-      {block.body as string}
+      {block.body}
     </div>
   );
 }
 
 function CompactBlock({ block }: { block: WorkbookBlock }) {
-  return <p className="wb-compact">{block.label && <strong>{block.label} </strong>}{block.text as string}</p>;
+  return <p className="wb-compact">{block.label && <strong>{block.label} </strong>}{block.text}</p>;
 }
 
 function MarkerBlock({ block }: { block: WorkbookBlock }) {
@@ -57,11 +57,11 @@ function MarkerBlock({ block }: { block: WorkbookBlock }) {
   return (
     <p className="wb-marker">
       <span className={`wb-marker-chip marker-${kind}`}>
-        {block.emoji ? block.emoji as string : <MarkerChipIcon kind={kind} />}
+        {block.emoji ? block.emoji : <MarkerChipIcon kind={kind} />}
       </span>
       <span className="wb-marker-body">
         {block.label && <strong>{block.label} </strong>}
-        {block.text as string}
+        {block.text}
       </span>
     </p>
   );
@@ -71,8 +71,8 @@ function PromptBoxBlock({ block }: { block: WorkbookBlock }) {
   return (
     <div className="wb-prompt-box">
       <div className="prompt-header">🤖 {block.heading}</div>
-      {block.info && <div className="prompt-info">ℹ️ {block.info as string}</div>}
-      <div className="prompt-text">{block.text as string}</div>
+      {block.info && <div className="prompt-info">ℹ️ {block.info}</div>}
+      <div className="prompt-text">{block.text}</div>
     </div>
   );
 }
@@ -88,7 +88,7 @@ function DeliverablesBlock({ block }: { block: WorkbookBlock }) {
 }
 
 function NextBlock({ block }: { block: WorkbookBlock }) {
-  return <div className="section-block wb-next"><h2>{block.heading}</h2><p>{block.content as string}</p></div>;
+  return <div className="section-block wb-next"><h2>{block.heading}</h2><p>{block.content}</p></div>;
 }
 
 function CardGridBlock({ block }: { block: WorkbookBlock }) {
