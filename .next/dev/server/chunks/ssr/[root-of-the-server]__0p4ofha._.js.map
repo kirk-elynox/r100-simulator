@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///Users/kirkjanngarcia/projects/r100-simulator/app/page.tsx"],"sourcesContent":["import { redirect } from 'next/navigation';\n\n// Default landing: ChatGPT simulator, workflow 1\nexport default function Home() {\n  redirect('/simulator/chatgpt/wf1');\n}\n"],"names":["Home"],"mappings":";;;;AAAA;AAAA;;AAGe,SAASA;IACtB,IAAA,iMAAQ,EAAC;AACX"}}]
+}

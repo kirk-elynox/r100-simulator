@@ -1,9 +1,11 @@
+@import '../styles/design-tokens.css';
+@import '../styles/chatgpt.css';
+@import '../styles/slides.css';
+@import '../styles/google-docs.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Design token foundation — must load before any chrome CSS */
-@import '../styles/design-tokens.css';
 
 /* shadcn/ui CSS variables (neutral palette) */
 @layer base {
@@ -44,7 +46,3 @@
   height: 100vh;
 }
 
-/* Chrome stylesheets — each scoped to their own selectors */
-@import '../styles/chatgpt.css';
-@import '../styles/slides.css';
-@import '../styles/google-docs.css';

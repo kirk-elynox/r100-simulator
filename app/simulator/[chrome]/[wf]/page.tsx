@@ -6,8 +6,8 @@ const VALID_CHROMES: ChromeId[] = ['chatgpt', 'slides', 'google-docs'];
 const VALID_WFS: WfId[] = ['wf0', 'wf1', 'wf2', 'wf3', 'wf4', 'wf5'];
 
 interface Props {
-  params: { chrome: string; wf: string };
-  searchParams: { scene?: string };
+  params: Promise<{ chrome: string; wf: string }>;
+  searchParams: Promise<{ scene?: string }>;
 }
 
 export function generateStaticParams() {
@@ -16,15 +16,18 @@ export function generateStaticParams() {
   );
 }
 
-export default function Page({ params, searchParams }: Props) {
-  const chrome = params.chrome as ChromeId;
-  const wf = params.wf as WfId;
+export default async function Page({ params, searchParams }: Props) {
+  const { chrome: rawChrome, wf: rawWf } = await params;
+  const { scene } = await searchParams;
+
+  const chrome = rawChrome as ChromeId;
+  const wf = rawWf as WfId;
 
   if (!VALID_CHROMES.includes(chrome) || !VALID_WFS.includes(wf)) {
     notFound();
   }
 
-  const initialScene = searchParams.scene ? parseInt(searchParams.scene, 10) : 0;
+  const initialScene = scene ? parseInt(scene, 10) : 0;
 
   return <SimulatorPage chrome={chrome} wf={wf} initialScene={initialScene} />;
 }
